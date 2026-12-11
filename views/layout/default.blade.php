@@ -78,12 +78,12 @@
 		rel="stylesheet">
 	<link href="{{ $U('/css/grocy.css?v=', true) }}{{ $version }}"
 		rel="stylesheet">
-	<link href="{{ $U('/css/eridani.css?v=', true) }}{{ $version }}"
+	<link href="{{ $U('/css/eridani.css?v=', true) }}{{ $version }}-{{ @filemtime($_SERVER['DOCUMENT_ROOT'] . '/css/eridani.css') }}"
 		rel="stylesheet">
 
 	@if(boolval($userSettings['night_mode_enabled_internal']))
 	<link id="night-mode-stylesheet"
-		href="{{ $U('/css/grocy_night_mode.css?v=', true) }}{{ $version }}"
+		href="{{ $U('/css/grocy_night_mode.css?v=', true) }}{{ $version }}-{{ @filemtime($_SERVER['DOCUMENT_ROOT'] . '/css/grocy_night_mode.css') }}"
 		rel="stylesheet">
 	@endif
 
