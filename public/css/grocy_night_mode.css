@@ -1,376 +1,235 @@
-body.night-mode,
-.night-mode .sticky-form-footer {
-	color: #c1c1c1;
-	background-color: #333131;
-}
-
-.navbar-light .navbar-toggler {
-	color: rgba(255, 255, 255, .5);
-	border-color: rgba(255, 255, 255, .1);
-}
-
-.night-mode .navbar-light .navbar-toggler-icon {
-	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-.night-mode .table-info,
-.night-mode .table-info>td,
-.night-mode .table-info>th,
-.night-mode .alert-info {
-	background-color: #07373f;
-	color: #6c757d;
-}
-
-.night-mode .table-info>td,
-.night-mode .alert-info {
-	color: #c1c1c1;
-}
-
-.night-mode .table,
-.night-mode .list-group-item {
-	color: #c1c1c1;
-}
-
-.night-mode table.dataTable tr.dtrg-group td,
-.night-mode .nav-tabs .nav-link.active {
-	background-color: #2f3031;
-	color: #c1c1c1;
-}
-
-.night-mode .btn,
-.night-mode .nav-link,
-.night-mode #mainNav.navbar-light .navbar-collapse .navbar-nav>.nav-item.dropdown>.nav-link::after,
-.night-mode #mainNav.navbar-light .navbar-collapse .navbar-sidenav .nav-link-collapse::after,
-.night-mode .dropdown-item {
-	color: #c1c1c1 !important;
-}
-
-.night-mode .btn-outline-dark {
-	border-color: #c1c1c1;
-}
-
-.night-mode .btn-outline-info {
-	color: #1ed1ee !important;
-	border-color: #1ed1ee !important;
-}
-
-.night-mode .btn-outline-info:hover {
-	color: #e1e1e1 !important;
-}
-
-.night-mode .btn-info {
-	color: #c1c1c1;
-	background-color: #0c5f6e;
-	border-color: #0c5f6e;
-}
-
-.night-mode .btn-warning {
-	color: #c1c1c1;
-	background-color: #a9810a;
-	border-color: #a9810a;
-}
-
-.night-mode .btn-danger,
-.night-mode .alert-danger {
-	color: #c1c1c1;
-	background-color: #6f1b23;
-	border-color: #6f1b23;
-}
-
-.night-mode .btn-success {
-	color: #c1c1c1;
-	background-color: #17642a;
-	border-color: #17642a;
-}
-
-.night-mode .btn-light,
-.night-mode .input-group-text,
-.night-mode .note-editor.note-frame .note-statusbar,
-.night-mode .img-thumbnail {
-	color: #c1c1c1;
-	background-color: #292b2a;
-	border-color: #292b2a;
-}
-
-.night-mode .form-control {
-	color: #ced4da;
-	background-color: #333131;
-	border: 1px solid #ced4da;
-}
-
-.night-mode ::placeholder {
-	color: #b1bac4;
-}
-
-.night-mode .content-wrapper {
-	background: #333131;
-}
-
-.night-mode table.dataTable tr.group td {
-	font-weight: bold;
-	background-color: #333131;
-}
-
-.night-mode .table-danger,
-.night-mode .table-danger>td,
-.night-mode .table-danger>th {
-	background-color: #471116;
-}
-
-.night-mode .table-warning,
-.night-mode .table-warning>td,
-.night-mode .table-warning>th {
-	background-color: #473604;
-}
-
-.night-mode .bg-warning {
-	background-color: #473604 !important;
-}
-
-.night-mode .bg-info {
-	background-color: #07373f !important;
-}
-
-.night-mode .bg-danger {
-	background-color: #471116 !important;
-}
-
-.night-mode .form-control:focus {
-	color: #ced4da;
-	background-color: #333131;
-	border-color: #80bdff;
-}
+/*
+ * Night mode — Eridani fork.
+ *
+ * Upstream's night mode was a long list of !important colour overrides; with the
+ * Eridani theme (eridani.css) everything reads tokens, so night mode is a token
+ * swap plus a few third-party widgets that hardcode light colours.
+ * Grocy adds/removes this stylesheet and the `night-mode` body class at runtime.
+ */
 
-.night-mode select {
-	color: #ced4da;
-	background-color: #333131;
-}
-
-.night-mode .custom-select {
-	color: #c1c1c1;
-	background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23c1c1c1' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right .75rem center/8px 10px;
-	background-color: #333131 !important;
-}
-
-.night-mode .custom-select:valid,
-.night-mode .custom-select:invalid {
-	background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23c1c1c1' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right .75rem center/8px 10px;
-	background-color: #333131;
-}
-
-.night-mode .custom-select:disabled {
-	color: #c1c1c1;
-	background-color: #292b2a;
-	border-color: #292b2a;
-}
+body.night-mode {
+	color-scheme: dark;
+
+	--e-bg: #1b1f1c;
+	--e-surface: #232825;
+	--e-surface-2: #282e2a;
+	--e-sunken: #1f2320;
+	--e-ink: #e7e2d6;
+	--e-ink-2: #c3beb1;
+	--e-muted: #918d80;
+	--e-line: #343b36;
+	--e-line-strong: #434b45;
+	--e-line-hover: #56605a;
 
-.night-mode .custom-file-input,
-.night-mode .custom-file-label,
-.night-mode .custom-file-label::after {
-	background-color: #333131;
-	color: #c1c1c1;
-}
+	--e-rail: #101613;
+	--e-rail-2: #1a231e;
 
-.night-mode .dropdown-item:focus,
-.night-mode .dropdown-item:hover {
-	color: #16181b;
-	background-color: #333131;
-}
+	--e-accent: #5fae83;
+	--e-accent-hover: #74c095;
+	--e-accent-ink: #0f1a14;
+	--e-accent-soft: #1f3529;
+	--e-accent-soft-ink: #9ed4b3;
+	--e-accent-line: #2d4a39;
 
-.night-mode .dropdown-item {
-	color: #c1c1c1;
-	background-color: #333131;
-}
+	--e-mustard: #ddb04a;
+	--e-mustard-soft: #3a3020;
+	--e-mustard-ink: #ecc976;
+	--e-mustard-line: #574626;
 
-.night-mode .dropdown-item-text {
-	color: #c1c1c1;
-	background-color: #333131;
-}
+	--e-terra: #e0714c;
+	--e-terra-hover: #ea8763;
+	--e-terra-soft: #3d2620;
+	--e-terra-ink: #f2a587;
+	--e-terra-line: #5a3529;
 
-.night-mode .list-group-item {
-	background-color: #333131;
-}
+	--e-slate: #8f948c;
+	--e-slate-soft: #2c302d;
+	--e-slate-ink: #bfc3ba;
+	--e-slate-line: #3d423e;
 
-.night-mode .modal-content {
-	background-color: #333131;
-	border: 1px solid rgba(186, 189, 189, 0.66);
-}
+	--e-dusk: #6fa1c2;
+	--e-dusk-soft: #1f2d37;
+	--e-dusk-ink: #a6c8de;
+	--e-dusk-line: #2d4352;
 
-.night-mode .card-body .shadow {
-	background-color: #333131 !important;
-	box-shadow: 0 .5rem 1rem rgba(56, 56, 56, 0.705) !important;
-}
+	--e-row-danger: #2b211e;
+	--e-row-danger-hover: #33261f;
+	--e-row-warning: #2a271d;
+	--e-row-warning-hover: #322d1f;
+	--e-row-secondary: #262a27;
+	--e-row-secondary-hover: #2c302d;
+	--e-row-info: #1f262b;
+	--e-row-info-hover: #232d33;
+	--e-row-success: #1f2a23;
 
-.night-mode .card-title {
-	color: #c1c1c1;
-}
+	--e-input-focus-bg: #262c28;
+	--e-invalid-line: #6b3a2b;
+	--e-invalid-bg: #282220;
 
-.night-mode .modal-footer {
-	border-top: 1px solid #6f7173;
+	--e-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--e-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+	--e-shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.35), 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+	--e-focus: 0 0 0 3px rgba(95, 174, 131, 0.25);
 }
 
-.night-mode .container-fluid {
-	background-color: #333131;
+body.night-mode .content-wrapper {
+	box-shadow: none;
 }
 
-.night-mode a.discrete-link:not(.nav-link):hover {
-	color: #83c6ff !important;
-	text-decoration: none !important;
-	background-color: #333131;
+body.night-mode .btn-primary,
+body.night-mode .btn-success {
+	color: var(--e-accent-ink);
 }
 
-.night-mode a.discrete-link:focus {
-	color: #ffa8af !important;
-	background-color: #333131;
+body.night-mode .btn-danger {
+	color: #1b0f0b;
 }
 
-.night-mode .card {
-	border: 2px solid;
-	border-color: #383838;
-	background-color: #333131;
+body.night-mode .btn-info {
+	color: #0d1820;
 }
 
-.night-mode .card-header {
-	background-color: #333131;
+body.night-mode .warning-message:before,
+body.night-mode .error-message:before,
+body.night-mode .normal-message:before,
+body.night-mode .secondary-message:before {
+	box-shadow: none;
 }
 
-.night-mode #mainNav {
-	background-color: #333131 !important;
-	border-bottom: 2px solid !important;
-	border-color: #383838 !important;
+body.night-mode .close,
+body.night-mode .text-dark,
+body.night-mode a.text-dark {
+	color: var(--e-ink) !important;
 }
 
-.night-mode .navbar-sidenav,
-.night-mode .sidenav-second-level {
-	background-color: #333131 !important;
-	border-right: 2px solid !important;
-	border-color: #383838 !important;
+body.night-mode .bg-white {
+	background-color: var(--e-surface) !important;
 }
 
-.night-mode .navbar-nav .dropdown-menu {
-	background-color: #333131 !important;
+body.night-mode .img-thumbnail {
+	background-color: var(--e-surface);
+	border-color: var(--e-line);
 }
 
-.night-mode .navbar-nav .dropdown-divider {
-	border-color: #383838 !important;
-	background-color: #333131;
+body.night-mode .custom-select {
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23c3beb1' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
 }
 
-.night-mode .sidenav-toggler {
-	background-color: #383838 !important;
-	border-right: 2px solid !important;
-	border-color: #383838 !important;
+body.night-mode .custom-file-label,
+body.night-mode .custom-file-label::after {
+	background-color: var(--e-surface-2);
+	border-color: var(--e-line-strong);
+	color: var(--e-ink-2);
 }
 
-.night-mode .navbar-sidenav>li:hover,
-.night-mode .sidenav-second-level>li:hover,
-.night-mode .navbar-nav .dropdown-item:hover,
-.night-mode .navbar-sidenav>li>a:focus,
-.night-mode .sidenav-second-level>li>a:focus,
-.night-mode .navbar-nav .dropdown-item:focus,
-.night-mode .active-page {
-	box-shadow: inset 7px 0 0 #ff7585 !important;
-	background-color: #383838 !important;
+body.night-mode .qr-code,
+body.night-mode .barcode {
+	filter: invert(0.9);
 }
 
-#mainNav.fixed-top.navbar-light .sidenav-toggler a i {
-	color: #c1c1c1;
+/* summernote */
+body.night-mode .note-editor.note-frame,
+body.night-mode .note-toolbar {
+	background-color: var(--e-surface-2);
+	border-color: var(--e-line);
 }
 
-.night-mode .toast-success {
-	background-color: #092810;
+body.night-mode .note-editor.note-frame .note-editing-area .note-editable {
+	background-color: var(--e-surface);
+	color: var(--e-ink);
 }
 
-.night-mode .toast-error {
-	background-color: #471015;
+body.night-mode .note-btn {
+	background-color: var(--e-surface);
+	border-color: var(--e-line-strong);
+	color: var(--e-ink-2);
 }
 
-.night-mode .typeahead .active {
-	background-color: #333131;
+body.night-mode .note-statusbar {
+	background-color: var(--e-surface-2) !important;
+	border-color: var(--e-line) !important;
 }
 
-.night-mode .note-editor.note-frame .note-editing-area .note-editable {
-	color: #c1c1c1;
-	background-color: #333131;
+/* date picker */
+body.night-mode .bootstrap-datetimepicker-widget table td,
+body.night-mode .bootstrap-datetimepicker-widget table th {
+	color: var(--e-ink);
 }
 
-.night-mode .bootstrap-datetimepicker-widget table td.day {
-	background-color: #333131;
-	color: #c1c1c1;
+body.night-mode .bootstrap-datetimepicker-widget table td.day:hover,
+body.night-mode .bootstrap-datetimepicker-widget table td.hour:hover,
+body.night-mode .bootstrap-datetimepicker-widget table td.minute:hover,
+body.night-mode .bootstrap-datetimepicker-widget table thead tr:first-child th:hover {
+	background-color: var(--e-surface-2);
 }
 
-.night-mode .bootstrap-datetimepicker-widget table td {
-	background-color: #333131;
-	color: #c1c1c1;
+body.night-mode .bootstrap-datetimepicker-widget table td.old,
+body.night-mode .bootstrap-datetimepicker-widget table td.new {
+	color: var(--e-muted);
 }
 
-.night-mode .bootstrap-datetimepicker-widget table td,
-.night-mode .bootstrap-datetimepicker-widget table th {
-	background-color: #333131;
-	color: #c1c1c1;
+body.night-mode .bootstrap-datetimepicker-widget table td.active,
+body.night-mode .bootstrap-datetimepicker-widget table td span.active {
+	background-color: var(--e-accent);
+	color: var(--e-accent-ink);
 }
 
-.night-mode .dropdown-menu {
-	background-color: #333131;
+body.night-mode .daterangepicker {
+	background-color: var(--e-surface);
+	border-color: var(--e-line);
+	color: var(--e-ink);
 }
 
-.night-mode .table-secondary td,
-.night-mode .table-secondary th {
-	background-color: #4c4e50;
+body.night-mode .daterangepicker .calendar-table {
+	background-color: var(--e-surface);
+	border-color: var(--e-line);
 }
 
-.night-mode .warning-message {
-	background-color: #7c5e10;
-	color: #d1d1d1;
+body.night-mode .daterangepicker td.available:hover,
+body.night-mode .daterangepicker th.available:hover {
+	background-color: var(--e-surface-2);
 }
 
-.night-mode .secondary-message {
-	background-color: #4e575f;
-	color: #d1d1d1;
+body.night-mode .daterangepicker td.off {
+	background-color: transparent;
+	color: var(--e-muted);
 }
 
-.night-mode .error-message {
-	background-color: #780a0a;
-	color: #d1d1d1;
+/* calendar */
+body.night-mode .fc-unthemed .fc-content,
+body.night-mode .fc-unthemed .fc-popover,
+body.night-mode .fc-unthemed .fc-list-heading td {
+	background-color: var(--e-surface);
 }
 
-.night-mode a.text-dark {
-	color: #8f9ba5 !important;
+/* charts render text in a fixed colour; lighten the canvas a touch */
+body.night-mode canvas {
+	filter: brightness(1.05);
 }
 
-.night-mode a.text-dark:hover {
-	color: #d1d1d1 !important;
+/* in-table quick actions stay tonal (the solid-button rules above win on specificity) */
+body.night-mode .table .btn-success,
+body.night-mode .table .btn-primary {
+	color: var(--e-accent-soft-ink);
 }
 
-.night-mode .normal-message {
-	background-color: #2d3a8c;
-	color: #d1d1d1;
+body.night-mode .table .btn-danger {
+	color: var(--e-terra-ink);
 }
 
-.night-mode .text-muted {
-	color: #8f9ba5 !important;
+body.night-mode .table .btn-info {
+	color: var(--e-dusk-ink);
 }
 
-.night-mode .qr-code {
-	background-color: #eee;
-	padding: min(1.5vw, 20px);
-	border-radius: 10px;
+body.night-mode .table .btn-success:hover,
+body.night-mode .table .btn-primary:hover {
+	color: var(--e-accent-ink);
 }
 
-.night-mode .custom-control-label:before {
-	background-color: #333131;
+body.night-mode .table .btn-danger:hover {
+	color: #1b0f0b;
 }
-
-@media (max-width: 992px) {
-
-	.night-mode .navbar-sidenav>li:hover,
-	.night-mode .sidenav-second-level>li:hover,
-	.night-mode .navbar-nav .dropdown-item:hover,
-	.night-mode .navbar-sidenav>li>a:focus,
-	.night-mode .sidenav-second-level>li>a:focus,
-	.night-mode .navbar-nav .dropdown-item:focus,
-	.night-mode .active-page {
-		box-shadow: inset -10px 0 0 #ff7585 !important;
-	}
 
+body.night-mode .table .btn-info:hover {
+	color: #0d1820;
 }

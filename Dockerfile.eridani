@@ -1,0 +1,19 @@
+# Eridani fork of Grocy: upstream linuxserver image + our theme layer on top.
+# Only front-end files are overlaid; PHP/JS behaviour is upstream's.
+#   docker build -f Dockerfile.eridani -t registry.eridani.cloud:5000/grocy:<sha> .
+ARG BASE=lscr.io/linuxserver/grocy:v4.7.1-ls354
+FROM ${BASE}
+
+COPY public/css/eridani.css public/css/grocy_night_mode.css /app/www/public/css/
+COPY public/fonts/eridani/ /app/www/public/fonts/eridani/
+COPY views/layout/default.blade.php /app/www/views/layout/default.blade.php
+COPY views/login.blade.php /app/www/views/login.blade.php
+
+# compiled Blade views live in /config (persistent) — drop them so the new templates win
+RUN mkdir -p /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/dependencies.d \
+	&& printf '#!/usr/bin/with-contenv bash\nrm -rf /config/data/viewcache/*\n' > /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/run \
+	&& chmod +x /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/run \
+	&& echo oneshot > /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/type \
+	&& echo /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/run > /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/up \
+	&& touch /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/dependencies.d/init-config \
+	&& touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-eridani-viewcache

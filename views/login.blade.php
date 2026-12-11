@@ -3,11 +3,11 @@
 @section('title', $__t('Login'))
 
 @section('content')
-<div class="row">
-	<div class="col-lg-4 offset-lg-4 col-md-6 offset-md-3 col-12">
-		<h2 class="text-center">@yield('title')</h2>
-
-		<hr class="my-2">
+<div class="eridani-login">
+	<div class="eridani-login-card">
+		<div class="eridani-login-mark">grocy<span class="eridani-wordmark-dot"></span></div>
+		<h2 class="eridani-login-title">@yield('title')</h2>
+		<p class="eridani-login-sub">Pantry, fridge &amp; freezer</p>
 
 		<form method="post"
 			action="{{ $U('/login') }}"
@@ -19,6 +19,7 @@
 				<input type="text"
 					class="form-control"
 					required
+					autocomplete="username"
 					id="username"
 					name="username">
 			</div>
@@ -32,12 +33,13 @@
 				<input type="password"
 					class="form-control"
 					required
+					autocomplete="current-password"
 					id="password_input">
 				<div id="login-error"
 					class="form-text text-danger d-none"></div>
 			</div>
 
-			<div class="form-group mt-n2">
+			<div class="form-group">
 				<div class="custom-control custom-checkbox">
 					<input type="checkbox"
 						class="form-check-input custom-control-input"
@@ -51,7 +53,7 @@
 			</div>
 
 			<button id="login-button"
-				class="btn btn-success">{{ $__t('OK') }}</button>
+				class="btn btn-success">{{ $__t('Login') }}</button>
 
 		</form>
 	</div>

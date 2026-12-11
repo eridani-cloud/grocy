@@ -10,6 +10,8 @@
 		content="width=device-width, initial-scale=1">
 	<meta name="robots"
 		content="noindex,nofollow">
+	<meta name="theme-color"
+		content="#16241d">
 
 	<link rel="icon"
 		type="image/png"
@@ -24,12 +26,6 @@
 
 	<title>@yield('title') | Grocy</title>
 
-	<link href="{{ $U('/packages/@fontsource/roboto/400.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/@fontsource/roboto/500.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
-	<link href="{{ $U('/packages/@fontsource/roboto/700.css?v=', true) }}{{ $version }}"
-		rel="stylesheet">
 	<link href="{{ $U('/packages/bootstrap/dist/css/bootstrap.min.css?v=', true) }}{{ $version }}"
 		rel="stylesheet">
 	<link href="{{ $U('/packages/@fortawesome/fontawesome-free/css/fontawesome.min.css?v=', true) }}{{ $version }}"
@@ -81,6 +77,8 @@
 	<link href="{{ $U('/css/grocy_menu_layout.css?v=', true) }}{{ $version }}"
 		rel="stylesheet">
 	<link href="{{ $U('/css/grocy.css?v=', true) }}{{ $version }}"
+		rel="stylesheet">
+	<link href="{{ $U('/css/eridani.css?v=', true) }}{{ $version }}"
 		rel="stylesheet">
 
 	@if(boolval($userSettings['night_mode_enabled_internal']))
@@ -135,9 +133,7 @@
 		class="navbar navbar-expand-lg navbar-light fixed-top">
 		<a class="navbar-brand py-0"
 			href="{{ $U('/') }}">
-			<img src="{{ $U('/img/logo.svg?v=', true) }}{{ $version }}"
-				width="114"
-				height="30">
+			<span class="eridani-wordmark">grocy<span class="eridani-wordmark-dot"></span></span>
 		</a>
 		<span id="clock-container"
 			class="text-muted font-italic d-none">
@@ -685,7 +681,7 @@
 	</nav>
 	@endif
 
-	<div class="@if(GROCY_AUTHENTICATED) content-wrapper @endif pt-0">
+	<div class="eridani-sheet @if(GROCY_AUTHENTICATED) content-wrapper @endif pt-0">
 		<div class="container-fluid @if(GROCY_AUTHENTICATED && !$embedded) pr-1 pl-md-3 pl-2 @endif @if($embedded) px-1 @endif">
 			<div class="row mb-3">
 				<div id="page-content"
