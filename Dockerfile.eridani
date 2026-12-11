@@ -15,5 +15,5 @@ RUN mkdir -p /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/dependencies.d \
 	&& chmod +x /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/run \
 	&& echo oneshot > /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/type \
 	&& echo /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/run > /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/up \
-	&& touch /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/dependencies.d/init-config \
+	&& touch /etc/s6-overlay/s6-rc.d/init-eridani-viewcache/dependencies.d/init-grocy-config \
 	&& touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-eridani-viewcache
