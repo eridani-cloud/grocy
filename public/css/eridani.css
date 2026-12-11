@@ -647,7 +647,7 @@ body.embedded.fixed-nav {
 	background: var(--e-bg);
 	min-height: calc(100vh - var(--e-top-h));
 	padding: 1.75rem 1.25rem 3rem;
-	animation: e-sheet-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	animation: e-sheet-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 @media (min-width: 992px) {
@@ -2069,4 +2069,126 @@ body:has(.eridani-login) .eridani-sheet {
 /* header band spans the full table even when trailing columns are hidden */
 .table thead {
 	background: var(--e-surface-2);
+}
+
+/* NB: the sheet's entry animation must not use fill-mode forwards/both — a
+   lingering transform makes .content-wrapper a containing block, which traps
+   Bootstrap modals (rendered inside it) under the body-level backdrop. */
+
+/* ---------- Overview pages: breathing room ---------- */
+
+.title-related-links {
+	margin-bottom: 0.4rem;
+}
+
+.title-related-links .related-links .btn {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+/* the status strip under the title (chips + clear-filter) */
+#page-content .border-top.border-bottom.my-2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+	border-color: var(--e-line) !important;
+	padding: 0.95rem 0 !important;
+	margin: 0.9rem 0 1.4rem !important;
+}
+
+#page-content .border-top.border-bottom.my-2>.status-filter-message {
+	margin: 0 !important;
+}
+
+#page-content .border-top.border-bottom.my-2>.status-filter-message:empty {
+	display: none;
+}
+
+#page-content .border-top.border-bottom.my-2>.float-right {
+	float: none !important;
+	margin: 0 0 0 auto !important;
+}
+
+/* filter bar */
+#table-filter-row {
+	margin-bottom: 1.4rem;
+	row-gap: 0.75rem;
+}
+
+#table-filter-row>[class*='col'] {
+	padding-left: 0.5rem;
+	padding-right: 0.5rem;
+}
+
+#table-filter-row {
+	margin-left: -0.5rem;
+	margin-right: -0.5rem;
+}
+
+#table-filter-row .input-group-text {
+	min-width: 7.5rem;
+	gap: 0.35rem;
+}
+
+#table-filter-row .input-group-text .fa-search {
+	min-width: 0;
+}
+
+#table-filter-row .input-group>.input-group-prepend:first-child>.input-group-text:has(.fa-search) {
+	min-width: 0;
+}
+
+/* four filters in one row only when there's real room for them */
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+	#table-filter-row>.col-xl-3 {
+		flex: 0 0 50%;
+		max-width: 50%;
+	}
+}
+
+/* roomier rows on desktop */
+@media (min-width: 992px) {
+	.table td,
+	.table th {
+		padding: 0.78rem 1rem;
+	}
+
+	.table thead th {
+		padding-top: 0.9rem;
+		padding-bottom: 0.8rem;
+	}
+}
+
+/* table card: no overflow clipping (row "⋮" menus must escape it) — round
+   the header/footer cells instead */
+.dataTables_wrapper,
+.content-wrapper>.row>.col>.table-responsive {
+	overflow: visible;
+}
+
+.dataTables_wrapper table.dataTable thead tr:first-child th:first-child {
+	border-top-left-radius: var(--e-radius);
+}
+
+.dataTables_wrapper table.dataTable thead tr:first-child th:last-child {
+	border-top-right-radius: var(--e-radius);
+}
+
+.dataTables_wrapper table.dataTable tbody tr:last-child td:first-child {
+	border-bottom-left-radius: var(--e-radius);
+}
+
+.dataTables_wrapper table.dataTable tbody tr:last-child td:last-child {
+	border-bottom-right-radius: var(--e-radius);
+}
+
+.table thead {
+	background: transparent;
+}
+
+/* row "⋮" menu: upstream hangs the icon via a -24px text-indent, so it needs
+   Bootstrap's original left padding back */
+.table-inline-menu .dropdown-item {
+	padding-left: 1.6rem;
 }
